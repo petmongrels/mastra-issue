@@ -1,0 +1,45 @@
+{
+  "info": {
+    "_postman_id": "b1a2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Text Generation Workflow",
+    "description": "Run the text-generation-workflow via POST /workflows/text-generation/run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Run Text Generation Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Write a short poem about gardens\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflows/text-generation/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "text-generation",
+            "run"
+          ]
+        },
+        "description": "Creates a workflow run for the text-generation-workflow and executes it with the provided prompt.\n\nBody:\n{\n  \"prompt\": \"<string>\"\n}"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

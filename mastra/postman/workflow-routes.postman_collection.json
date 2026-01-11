@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "a8d8f12f-3f7a-4d98-9f10-1234567890ab",
+    "name": "Workflow Routes",
+    "description": "Requests for the workflow routes exposed by mastra/src/mastra/routes/workflow-routes.ts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Run Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workflowName\": \"exampleWorkflow\",\n  \"inputData\": {\n    \"key\": \"value\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflows/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "run"
+          ]
+        },
+        "description": "POST /workflows/run\nBody expects the workflow name and optional inputData forwarded to the workflow."
+      }
+    },
+    {
+      "name": "Execute Workflow Step",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workflowName\": \"exampleWorkflow\",\n  \"stepId\": \"step-1\",\n  \"inputData\": {\n    \"key\": \"value\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflows/step/execute",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "step",
+            "execute"
+          ]
+        },
+        "description": "POST /workflows/step/execute\nBody requires workflowName and stepId, with optional inputData for the step run."
+      }
+    },
+    {
+      "name": "Run Text Generation Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Write a short poem about gardens\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflows/text-generation/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "text-generation",
+            "run"
+          ]
+        },
+        "description": "POST /workflows/text-generation/run\nRuns the text-generation-workflow by creating a workflow run and executing it with the provided prompt."
+      }
+    },
+    {
+      "name": "List Workflows",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/workflows/list",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "list"
+          ]
+        },
+        "description": "GET /workflows/list\nReturns the available workflow names."
+      }
+    },
+    {
+      "name": "Workflow Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/workflows/details?name=exampleWorkflow",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflows",
+            "details"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "exampleWorkflow"
+            }
+          ]
+        },
+        "description": "GET /workflows/details?name=...\nQuery param name is required and should match an existing workflow name."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
